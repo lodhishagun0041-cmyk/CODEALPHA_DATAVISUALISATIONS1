@@ -1,0 +1,75 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+# Sample sales dataset
+data = {
+    "Month": ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
+              "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+    
+    "Sales": [12000, 15000, 13500, 18000, 21000, 19500,
+              23000, 25000, 22000, 28000, 30000, 32000]
+}
+
+df = pd.DataFrame(data)
+
+# Display dataset
+print("Sales Dataset:")
+print(df)
+# Basic information
+print("\nDataset Information:")
+print(df.info())
+
+# Statistical summary
+print("\nStatistical Summary:")
+print(df.describe())
+
+# -----------------------------
+# 1. Monthly Sales - Line Chart
+# -----------------------------
+
+plt.figure(figsize=(10, 5))
+plt.plot(df["Month"], df["Sales"], marker="o")
+plt.title("Monthly Sales Analysis")
+plt.xlabel("Month")
+plt.ylabel("Sales")
+plt.grid(True)
+plt.show()
+
+
+# -----------------------------
+# 2. Monthly Sales - Bar Chart
+# -----------------------------
+
+plt.figure(figsize=(10, 5))
+plt.bar(df["Month"], df["Sales"])
+plt.title("Monthly Sales Comparison")
+plt.xlabel("Month")
+plt.ylabel("Sales")
+plt.show()
+
+
+# -----------------------------
+# 3. Sales Distribution
+# -----------------------------
+
+plt.figure(figsize=(8, 5))
+sns.histplot(df["Sales"], bins=6, kde=True)
+plt.title("Sales Distribution")
+plt.xlabel("Sales")
+plt.ylabel("Frequency")
+plt.show()
+
+
+# -----------------------------
+# 4. Sales Summary
+# -----------------------------
+
+print("\nHighest Sales:")
+print(df.loc[df["Sales"].idxmax()])
+
+print("\nLowest Sales:")
+print(df.loc[df["Sales"].idxmin()])
+
+print("\nAverage Sales:")
+print(df["Sales"].mean())
